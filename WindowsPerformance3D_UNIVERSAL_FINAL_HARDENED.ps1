@@ -404,7 +404,7 @@ function Get-BatteryInfo {
 
         if($script:BatteryHealthCache -eq $null){
             try {
-                $r=Join-Path $env:TEMP 'LaptopPerformance3D-battery-report.html'
+                $r=Join-Path $env:TEMP 'WindowsPerformance3D-battery-report.html'
                 & powercfg /batteryreport /output $r /duration 1 2>$null | Out-Null
                 if(Test-Path $r){
                     $raw=Get-Content $r -Raw
@@ -665,7 +665,7 @@ $listener=New-Object System.Net.HttpListener;$started=$false
 for($p=$port;$p -le ($port+20);$p++){try{$listener.Prefixes.Clear();$listener.Prefixes.Add("http://localhost:$p/");$listener.Start();$port=$p;$started=$true;break}catch{}}
 if(-not $started){Write-Host "Could not start the local dashboard server." -ForegroundColor Red;exit 1}
 Write-Host "";Write-Host "====================================================" -ForegroundColor Cyan
-Write-Host "       LAPTOP PERFORMANCE 3D PRO DASHBOARD" -ForegroundColor Cyan
+Write-Host "       WINDOWS PERFORMANCE 3D PRO DASHBOARD" -ForegroundColor Cyan
 Write-Host "====================================================" -ForegroundColor Cyan
 Write-Host "Dashboard: http://localhost:$port/" -ForegroundColor Green
 Write-Host "Monitoring only - no Windows changes are made." -ForegroundColor Yellow
